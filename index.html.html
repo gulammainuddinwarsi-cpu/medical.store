@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shree Jeevan Medical Store</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#f3f8f5; --surface:#ffffff; --ink:#12302a; --muted:#52695f; --line:#cfe0d6;
+  --brand:#0f6b57; --brand-ink:#ffffff; --accent:#e0a526; --tint:#e2f1ea;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1b17; --surface:#15271f; --ink:#e6f2ec; --muted:#9db5aa; --line:#27403a;
+  --brand:#3fb596; --brand-ink:#082219; --accent:#f0bd4a; --tint:#1b3329; color-scheme:dark;}}
+:root[data-theme="dark"]{--bg:#0e1b17; --surface:#15271f; --ink:#e6f2ec; --muted:#9db5aa; --line:#27403a;
+  --brand:#3fb596; --brand-ink:#082219; --accent:#f0bd4a; --tint:#1b3329; color-scheme:dark;}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Public Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{font:800 22px Fraunces,serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.cross{width:28px;height:28px;background:var(--brand);border-radius:7px;position:relative;flex:none}
+.cross:before,.cross:after{content:"";position:absolute;background:var(--brand-ink);border-radius:2px}
+.cross:before{left:12px;top:6px;width:4px;height:16px}.cross:after{left:6px;top:12px;width:16px;height:4px}
+nav{display:flex;gap:18px;font-weight:500;font-size:15px}
+nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--brand)}
+.hero{padding:56px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(34px,5.5vw,56px);font-weight:800}
+.hero p{color:var(--muted);max-width:52ch;margin:16px 0 24px}
+.btn{display:inline-block;background:var(--brand);color:var(--brand-ink);padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink);margin-left:8px}
+.hours{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.hours h3{font-size:20px;margin-bottom:10px}
+.hours dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:15px}
+.hours dt{color:var(--muted)}.hours dd{margin:0;text-align:right;font-weight:500}
+.open{display:inline-block;margin-top:14px;padding:4px 12px;border-radius:99px;background:var(--tint);color:var(--brand);font-size:14px;font-weight:600}
+section{padding:48px 0}
+section h2{font-size:clamp(26px,3.6vw,36px);margin-bottom:8px}
+.lead{color:var(--muted);max-width:60ch;margin:0 0 24px}
+.about{background:var(--surface);border-block:1px solid var(--line)}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.facts{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.facts li{padding-left:16px;border-left:4px solid var(--accent)}
+.facts b{display:block;font-family:Fraunces,serif;font-size:19px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+input[type=search]{flex:1 1 240px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:var(--surface);color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:8px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:500 14px "Public Sans",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.med{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.med h3{font-size:19px}
+.med .gen{color:var(--muted);font-size:14px;margin:2px 0 10px}
+.med p{margin:0 0 12px;font-size:15px}
+.tag{font-size:13px;font-weight:600;padding:3px 10px;border-radius:6px}
+.otc{background:var(--tint);color:var(--brand)}
+.rx{background:#fbe9c9;color:#6b4a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rx{background:#4a3a10;color:#f6d98a}}
+.empty{padding:24px;border:1.5px dashed var(--line);border-radius:12px;color:var(--muted);display:none}
+.note{margin-top:22px;font-size:14px;color:var(--muted);max-width:70ch}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.svc div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.svc h3{font-size:18px;margin-bottom:6px}.svc p{margin:0;color:var(--muted);font-size:15px}
+footer{background:var(--brand);color:var(--brand-ink);padding:32px 0 40px;font-size:15px}
+footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
+footer a{color:inherit}
+@media(max-width:760px){.hero .wrap,.about .wrap{grid-template-columns:1fr}nav{gap:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#top"><span class="cross" aria-hidden="true"></span>Shree Jeevan Medical Store</a>
+  <nav aria-label="Main"><a href="#about">About</a><a href="#medicines">Medicines</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Genuine medicines, handed over with care.</h1>
+    <p>Your neighbourhood pharmacy for prescription and everyday medicines, health supplies and honest advice. Every product is sourced from licensed distributors and checked for expiry before it reaches you.</p>
+    <a class="btn" href="#medicines">Browse medicines</a><a class="btn alt" href="#contact">Call or visit</a>
+  </div>
+  <aside class="hours" aria-label="Opening hours">
+    <h3>Opening hours</h3>
+    <dl><dt>Mon – Sat</dt><dd>8:00 am – 10:00 pm</dd><dt>Sunday</dt><dd>9:00 am – 8:00 pm</dd><dt>Emergency</dt><dd>Call any time</dd></dl>
+    <span class="open">Licensed pharmacy</span>
+  </aside>
+</div></div>
+
+<section id="about" class="about"><div class="wrap">
+  <div>
+    <h2>About our store</h2>
+    <p class="lead">Shree Jeevan Medical Store has served local families for over 15 years. We started as a small counter and kept one rule: give people the right medicine, at a fair price, with a clear explanation of how to take it.</p>
+    <p>Our pharmacists are registered, and we never substitute a prescribed medicine without telling you first.</p>
+  </div>
+  <ul class="facts">
+    <li><b>Licensed and registered</b>Drug licence and registered pharmacist on duty.</li>
+    <li><b>Genuine stock only</b>Bought from authorised distributors, batch and expiry checked.</li>
+    <li><b>Clear guidance</b>We explain dose, timing and what to avoid.</li>
+    <li><b>Home delivery</b>Free within 3 km on orders above ₹300.</li>
+  </ul>
+</div></section>
+
+<section id="medicines"><div class="wrap">
+  <h2>About our medicines</h2>
+  <p class="lead">Search or filter to see what each medicine is used for. This is general information only.</p>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Search by name or use, e.g. fever" aria-label="Search medicines">
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+  <div class="grid" id="grid" style="margin-top:20px"></div>
+  <div class="empty" id="empty">No medicine matches your search. Clear the filter or ask our pharmacist.</div>
+  <p class="note">Prescription medicines are given only against a valid doctor’s prescription. Do not start, stop or change any medicine without medical advice. Details here do not replace a doctor’s or pharmacist’s guidance.</p>
+</div></section>
+
+<section id="services" style="padding-top:0"><div class="wrap">
+  <h2>Services</h2>
+  <p class="lead">More than a counter.</p>
+  <div class="svc">
+    <div><h3>Prescription filling</h3><p>Bring your prescription; we check dose and availability.</p></div>
+    <div><h3>Health checks</h3><p>Blood pressure, sugar and weight checks at the counter.</p></div>
+    <div><h3>Home delivery</h3><p>Call or WhatsApp your order and we bring it to you.</p></div>
+    <div><h3>Health supplies</h3><p>Masks, thermometers, glucometers, bandages and more.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <div><strong>Shree Jeevan Medical Store</strong><br>Main Market Road, Lucknow, Uttar Pradesh<br>Drug Licence No.: (add yours here)</div>
+  <div>Phone: <a href="tel:+910000000000">+91 00000 00000</a><br>WhatsApp orders: same number<br>Email: care@shreejeevan.example</div>
+</div></footer>
+
+<script>
+const meds=[
+ {n:"Paracetamol 500 mg",g:"Paracetamol",c:"Pain and fever",t:"OTC",d:"Used to bring down fever and relieve mild to moderate pain such as headache or body ache."},
+ {n:"Ibuprofen 400 mg",g:"Ibuprofen",c:"Pain and fever",t:"OTC",d:"An anti-inflammatory used for pain, swelling and fever. Usually taken after food."},
+ {n:"Cetirizine 10 mg",g:"Cetirizine",c:"Cold and allergy",t:"OTC",d:"Relieves sneezing, runny nose and itching from allergies. May cause drowsiness."},
+ {n:"ORS sachets",g:"Oral rehydration salts",c:"Digestive care",t:"OTC",d:"Replaces water and salts lost during diarrhoea or vomiting. Mix in clean water as directed."},
+ {n:"Antacid gel",g:"Aluminium / magnesium hydroxide",c:"Digestive care",t:"OTC",d:"Gives quick relief from acidity, heartburn and indigestion."},
+ {n:"Vitamin C 500 mg",g:"Ascorbic acid",c:"Vitamins",t:"OTC",d:"A supplement for people who do not get enough vitamin C from their diet."},
+ {n:"Amoxicillin 500 mg",g:"Amoxicillin",c:"Antibiotics",t:"Rx",d:"An antibiotic for bacterial infections. Complete the full course your doctor prescribes."},
+ {n:"Metformin 500 mg",g:"Metformin",c:"Diabetes care",t:"Rx",d:"Helps control blood sugar in type 2 diabetes. Taken with or after meals."},
+ {n:"Amlodipine 5 mg",g:"Amlodipine",c:"Heart and BP",t:"Rx",d:"Lowers high blood pressure. Take at the same time each day."},
+ {n:"Pantoprazole 40 mg",g:"Pantoprazole",c:"Digestive care",t:"Rx",d:"Reduces stomach acid for ulcers and reflux. Usually taken before breakfast."}
+];
+const cats=["All",...new Set(meds.map(m=>m.c))];
+let cat="All";
+const chips=document.getElementById("chips"),grid=document.getElementById("grid"),q=document.getElementById("q"),empty=document.getElementById("empty");
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function drawChips(){chips.innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}
+function draw(){
+  const s=q.value.trim().toLowerCase();
+  const list=meds.filter(m=>(cat==="All"||m.c===cat)&&(!s||(m.n+m.g+m.c+m.d).toLowerCase().includes(s)));
+  grid.innerHTML=list.map(m=>`<article class="med"><h3>${esc(m.n)}</h3><div class="gen">${esc(m.g)} · ${esc(m.c)}</div><p>${esc(m.d)}</p><span class="tag ${m.t==="Rx"?"rx":"otc"}">${m.t==="Rx"?"Prescription needed":"Available without prescription"}</span></article>`).join("");
+  empty.style.display=list.length?"none":"block";
+}
+chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;drawChips();draw()});
+q.addEventListener("input",draw);
+drawChips();draw();
+</script>
+</body>
+</html>
